@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tagalog&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>All Products - Quezon's Craft Exchange</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-wrapper" onclick="window.location.href='index.html'">
+            <div class="logo-circle"><img src="img/qce_logo.png" alt="Logo"></div>
+            <div class="logo">Quezon's Craft Exchange</div>
+        </div>
+        <div class="top-bar-content">
+            <div class="search-input-wrapper">
+                <input type="text" class="search-bar" placeholder="Search Quezon's crafts...">
+                <i class="fas fa-search search-trigger"></i>
+            </div>
+            <div class="user-auth-icon" id="userAuthIcon" title="My Profile"><i class="fas fa-user"></i></div>
+            <div class="my-orders-icon" onclick="window.location.href='product_list.html'" title="My Orders"><i class="fas fa-list-alt"></i></div>
+            <div class="cart-sidebar-icon" title="My Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></div>
+            <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <a href="index.html" class="sidebar-link">Home</a>
+        <a href="view_all_products.html" class="sidebar-link active">Products</a>
+        <a href="artisans.html" class="sidebar-link">Artisans</a>
+        <a href="contact.html" class="sidebar-link">Contact</a>
+        <a href="about.html" class="sidebar-link">About Us</a>
+    </div>
+
+    <div class="cart-sidebar">
+        <div class="sidebar-header">
+            Your Cart Items
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items"></div>
+        <div class="total-price">
+            Total: ₱0.00 <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <div class="page-banner premium-banner">
+        <img src="img/premium-banner.png" alt="Premium Collection Banner" class="banner-image">
+        <div class="page-overlay">
+            <div class="banner-content">
+                <span class="banner-subtitle">Authentic & Sustainable</span>
+                <h1>Our Curated Collection</h1>
+                <div class="banner-divider"></div>
+                <p>Discover Quezon's finest handwoven tradition, crafted with passion by local artisans.</p>
+            </div>
+        </div>
+    </div>
+
+    <main style="padding: 80px 0;">
+        <!-- Shop by Category -->
+        <div class="section-header">
+            <h2>Explore</h2>
+            <h3>Shop by Category</h3>
+        </div>
+        
+        <div class="category-container">
+            <div class="category-item category-filter-pill" data-filter-category="Baskets and Bags">
+                <a href="#new-container" class="category-filter-btn" data-filter-category="Baskets and Bags">
+                    <img src="img/rattan baskets.jpg" alt="Baskets and Bags">
+                    <div class="category-overlay">
+                        <div class="category-text">
+                            <h3>Baskets and Bags</h3>
+                            <p>Handwoven from Quezon</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="category-item category-filter-pill" data-filter-category="Furnitures">
+                <a href="#new-container" class="category-filter-btn" data-filter-category="Furnitures">
+                    <img src="img/native furnitures.jpg" alt="Furnitures">
+                    <div class="category-overlay">
+                        <div class="category-text">
+                            <h3>Furnitures</h3>
+                            <p>Sustainable artistry</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="category-item category-filter-pill" data-filter-category="Handmade Fan">
+                <a href="#new-container" class="category-filter-btn" data-filter-category="Handmade Fan">
+                    <img src="img/fan category.webp" alt="Handmade Fan">
+                    <div class="category-overlay">
+                        <div class="category-text">
+                            <h3>Handmade Fan</h3>
+                            <p>Traditional breeze</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="category-item category-filter-pill" data-filter-category="Hats (Sumbrero)">
+                <a href="#new-container" class="category-filter-btn" data-filter-category="Hats (Sumbrero)">
+                    <img src="img/native sumbreros.jpg" alt="Hats (Sumbrero)">
+                    <div class="category-overlay">
+                        <div class="category-text">
+                            <h3>Hats (Sumbrero)</h3>
+                            <p>Cultural headwear</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="show-all-container">
+            <button id="btn-show-all" class="category-filter-btn" data-filter-category="All" style="font-family: 'Playfair Display', serif; text-decoration: underline; background: none; border: none; cursor: pointer; color: var(--co-primary); font-size: 1.1rem; margin-top: 20px;">Show All categories</button>
+        </div>
+
+        <div class="section-header" style="margin-top: 50px;">
+            <h2>Collection</h2>
+            <h3 id="section-title">All Products</h3>
+        </div>
+
+        <section id="new-container" class="new-container">
+
+            <div class="filters">
+                <div class="sort-by">
+                    <label for="sort">Sort by:</label>
+                    <select id="sort">
+                        <option value="name-asc">Alphabetical A-Z</option>
+                        <option value="name-desc">Alphabetical Z-A</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="featured">Featured</option>
+                    </select>
+                </div>
+                <div class="filter">
+                    <label for="filter">Filter:</label>
+                    <select id="filter">
+                        <option value="availability">Availability</option>
+                        <option value="price">Price</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products" id="product-container">
+                <div id="loading-indicator" style="text-align: center; width: 100%; padding: 40px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--co-primary);"></i>
+                    <p style="margin-top: 15px; font-family: 'Playfair Display', serif;">Discovering Quezon's treasures...</p>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="prev hidden">&laquo; Previous</a>
+                <a href="#" class="page-number active">1</a>
+                <a href="#" class="page-number">2</a>
+                <a href="#" class="page-number">3</a>
+                <a href="#" class="next">Next &raquo;</a>
+            </div>
+        </section>
+    </main>
+
+        <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quezon's Craft Exchange</h3>
+                <p>Preserving the heritage of Quezon through exceptional handicrafts and cultural artistry.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Quezon Province, Philippines</p>
+                <p><i class="fas fa-envelope"></i> info@quezoncrafts.com</p>
+                <p><i class="fas fa-phone"></i> +63 123 456 7890</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Quezon's Craft Exchange. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Banner loaded animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const bannerImage = document.querySelector('.banner-image');
+            const overlay = document.querySelector('.overlay');
+            if (bannerImage) setTimeout(() => { bannerImage.classList.add('loaded'); }, 100);
+            if (overlay) setTimeout(() => { overlay.classList.add('loaded'); }, 100);
+
+            // Animate category items in
+            document.querySelectorAll('.category-item').forEach(item => {
+                setTimeout(() => item.classList.add('loaded'), 100);
+            });
+            const shopBy = document.querySelector('.shop-by-category');
+            if (shopBy) setTimeout(() => shopBy.classList.add('loaded'), 10);
+        });
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="dynamic_shop.js"></script>
+
+    <script>
+        // Enhance category filter clicks to update title + active-pill
+        document.addEventListener('DOMContentLoaded', function() {
+            const sectionTitle = document.getElementById('section-title');
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('.category-filter-btn');
+                if (!btn) return;
+                const cat = btn.getAttribute('data-filter-category');
+                if (!cat) return;
+                document.querySelectorAll('.category-filter-pill').forEach(p => {
+                    p.classList.toggle('active-pill', p.getAttribute('data-filter-category') === cat);
+                });
+                if (sectionTitle) sectionTitle.textContent = cat;
+            });
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

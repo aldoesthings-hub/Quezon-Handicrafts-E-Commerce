@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tagalog&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Products</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-wrapper">
+            <div class="logo-circle"><img src="img/qce_logo.png" alt="Logo"></div>
+            <div class="logo">Quezon's Craft Exchange</div>
+        </div>
+        <div class="top-bar-content">
+            <input type="text" class="search-bar" placeholder="Search..." style="display: none;">
+            <div class="search-icon"><i class="fas fa-search"></i></div>
+            <div class="user-auth-icon" id="userAuthIcon" title="My Profile"><i class="fas fa-user"></i></div>
+            <div class="my-orders-icon" onclick="window.location.href='product_list.html'" title="My Orders"><i class="fas fa-list-alt"></i></div>
+            <div class="cart-sidebar-icon" title="My Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></div>
+            <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <a href="index.html" class="sidebar-link">Home</a>
+        <a href="view_all_products.html" class="sidebar-link active">Products</a>
+        <a href="contact.html" class="sidebar-link">Contact</a>
+        <a href="about.html" class="sidebar-link">About Us</a>
+    </div>
+
+    <div class="cart-sidebar">
+        <div class="sidebar-header">Your Cart Items</div>
+        <div class="cart-items"></div>
+        <div class="total-price">
+            Total: ₱0.00 <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <div class="page-banner">
+        <img src="img/basket-made-from-raw-materials2.jpg" alt="Banner Image">
+        <div class="page-overlay">
+            <h1>Products</h1>
+            <p>"Discover Quezon's rich handicrafts, crafted with passion."</p>
+        </div>
+    </div>
+
+    <main class="section-container">
+        <!-- Shop by Category -->
+        <div class="section-header">
+            <h2>Explore</h2>
+            <h3>Shop by Category</h3>
+        </div>
+
+        <div class="category-container">
+            <div class="category-item">
+                <a href="#new-container" data-filter-category="Baskets and Bags" class="category-filter-btn">
+                    <img src="img/rattan baskets.jpg" alt="Category Image">
+                    <div class="category-overlay">
+                        <div class="category-text">
+                            <h3>Baskets and Bags</h3>
+                            <p>Blending tradition with contemporary elegance</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="#new-container" data-filter-category="Furnitures" class="category-filter-btn">
+                    <img src="img/native furnitures.jpg" alt="Category Image">
+                    <div class="category-overlay">
+                        <div class="category-text">
+                            <h3>Furnitures</h3>
+                            <p>Timeless craftsmanship and modern design</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="#new-container" data-filter-category="Handmade Fan" class="category-filter-btn">
+                    <img src="img/fan category.webp" alt="Category Image">
+                    <div class="category-overlay">
+                        <div class="category-text">
+                            <h3>Handmade Fan</h3>
+                            <p>Ideal for stylish and practical use in warm climates.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="#new-container" data-filter-category="Hats (Sumbrero)" class="category-filter-btn">
+                    <img src="img/native sumbreros.jpg" alt="Category Image">
+                    <div class="category-overlay">
+                        <div class="category-text">
+                            <h3>Hats (Sumbrero)</h3>
+                            <p>Explore the traditional headwear celebrating local culture and craftsmanship.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="show-all-container" style="text-align: center; margin-top: 20px;">
+             <button id="btn-all-categories" class="category-filter-btn" data-filter-category="All" style="font-family: 'Playfair Display', serif; text-decoration: underline; background: none; border: none; cursor: pointer; color: var(--co-primary); font-size: 1.1rem;">Show All Categories</button>
+        </div>
+
+        <section id="new-container" class="new-container">
+            <div class="section-header" style="margin-bottom: 30px;">
+                <h2>All Products</h2>
+            </div>
+            
+            <div class="filters">
+                <div class="sort-by">
+                    <label for="sort">Sort by:</label>
+                    <select id="sort">
+                        <option value="name-asc">Alphabetical A-Z</option>
+                        <option value="name-desc">Alphabetical Z-A</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="featured">Featured</option> 
+                    </select>
+                </div>
+                <div class="filter">
+                    <label for="filter">Filter:</label>
+                    <select id="filter">
+                        <option value="availability">Availability</option>
+                        <option value="price">Price</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products" id="product-container">
+                <div id="loading-indicator" style="text-align: center; width: 100%; padding: 40px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--co-primary);"></i>
+                    <p style="margin-top: 15px; font-family: 'Playfair Display', serif;">Loading products from Google Sheets...</p>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <a href="#" class="prev hidden">&laquo; Previous</a>
+                <a href="#" class="page-number active">1</a>
+                <a href="#" class="page-number">2</a>
+                <a href="#" class="page-number">3</a>
+                <a href="#" class="next">Next &raquo;</a>
+            </div>
+        </section>
+    </main>
+
+        <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quezon's Craft Exchange</h3>
+                <p>Preserving the heritage of Quezon through exceptional handicrafts and cultural artistry.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Quezon Province, Philippines</p>
+                <p><i class="fas fa-envelope"></i> info@quezoncrafts.com</p>
+                <p><i class="fas fa-phone"></i> +63 123 456 7890</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Quezon's Craft Exchange. All Rights Reserved.
+        </div>
+    </footer>
+    
+      
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="dynamic_shop.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

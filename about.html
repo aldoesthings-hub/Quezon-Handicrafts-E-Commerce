@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tagalog&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>About Us</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="top-bar">
+        <div class="logo-wrapper" onclick="window.location.href='index.html'">
+            <div class="logo-circle"><img src="img/qce_logo.png" alt="Logo"></div>
+            <div class="logo">Quezon's Craft Exchange</div>
+        </div>
+
+        <div class="top-bar-content">
+            <div class="search-input-wrapper">
+                <input type="text" class="search-bar" placeholder="Search Quezon's crafts...">
+                <i class="fas fa-search search-trigger"></i>
+            </div>
+            <div class="user-auth-icon" id="userAuthIcon" title="My Profile"><i class="fas fa-user"></i></div>
+            <div class="my-orders-icon" onclick="window.location.href='product_list.html'" title="My Orders"><i class="fas fa-list-alt"></i></div>
+            <div class="cart-sidebar-icon" title="My Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></div>
+            <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <a href="index.html" class="sidebar-link">Home</a>
+        <a href="view_all_products.html" class="sidebar-link">Products</a>
+        <a href="artisans.html" class="sidebar-link">Artisans</a>
+        <a href="contact.html" class="sidebar-link">Contact</a>
+        <a href="about.html" class="sidebar-link active">About Us</a>
+    </div>
+
+    <div class="cart-sidebar">
+        <div class="sidebar-header">
+            Your Cart Items
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="total-price">
+            Total: ₱0.00 <button class="view-cart-items">View Cart Items</button>
+        </div>
+    </div>
+    <div class="page-banner premium-banner">
+        <img src="img/premium-banner.png" alt="Premium About Banner" class="banner-image">
+        <div class="page-overlay">
+            <div class="banner-content">
+                <span class="banner-subtitle">Our Heritage</span>
+                <h1>About Us</h1>
+                <div class="banner-divider"></div>
+                <p>Celebrating Quezon's rich handicraft traditions, crafted with passion.</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="section-container">
+        <div class="section-header">
+            <h2>Our Story</h2>
+            <h3>Quezon's Craft Exchange</h3>
+        </div>
+
+        <section class="split-layout">
+            <div class="split-content">
+                <p>QuezonCraftExchange (QCE) is a prototype e-commerce website developed to showcase and promote
+                    handmade products from Quezon Province. The platform was created in response to the limited
+                    visibility and market access experienced by local artisans who primarily rely on physical stores and
+                    local trade events to sell their crafts.</p>
+                <p>The website serves as a centralized online marketplace where users can browse a variety of locally
+                    made handicrafts, explore different product categories, and experience a simplified online shopping
+                    process.</p>
+            </div>
+            <div class="split-image">
+                <img src="img/quezon_crafts_workshop.png" alt="Artisan Workshop">
+            </div>
+        </section>
+
+        <section class="split-layout reverse">
+            <div class="split-content">
+                <p>By utilizing digital technology, QuezonCraftExchange demonstrates how online platforms can help
+                    bridge the gap between artisans and potential customers. This project aims to highlight the
+                    potential of e-commerce solutions in supporting local craftsmanship and preserving cultural
+                    heritage.</p>
+                <p>This project was developed for academic purposes only and is not intended for commercial deployment.
+                    All products, artisan profiles, and transactions displayed on the website are for simulation
+                    purposes.</p>
+            </div>
+            <div class="split-image">
+                <img src="img/quezon province 2.jpg" alt="Quezon Landscape">
+            </div>
+        </section>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <i class="fas fa-hands-helping"></i>
+                <h4>Support Artisans</h4>
+                <p>To demonstrate how an online marketplace can support local artisans.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-mountain"></i>
+                <h4>Promote Awareness</h4>
+                <p>To promote awareness of Quezon-made handicrafts.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h4>Apply Concepts</h4>
+                <p>To apply e-commerce concepts in an academic system prototype.</p>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 100px;">
+            <h2>Disclaimer</h2>
+            <p style="font-size: 1.1rem; color: var(--co-text-light); max-width: 800px; margin: 0 auto;">
+                QuezonCraftExchange is a student-developed prototype. All data presented on this website is for
+                educational and demonstration purposes only.
+            </p>
+        </div>
+    </main>
+
+
+        <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quezon's Craft Exchange</h3>
+                <p>Preserving the heritage of Quezon through exceptional handicrafts and cultural artistry.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Quezon Province, Philippines</p>
+                <p><i class="fas fa-envelope"></i> info@quezoncrafts.com</p>
+                <p><i class="fas fa-phone"></i> +63 123 456 7890</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Quezon's Craft Exchange. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

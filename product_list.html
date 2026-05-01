@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tagalog&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Product List</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --primary-color: #2D4635;
+            --secondary-color: #5D7A62;
+            --accent-color: #A67C52;
+            --bg-color: #F8F9F7;
+            --text-color: #1F2922;
+            --white: #FFFFFF;
+            --premium-shadow: 0 25px 80px rgba(0,0,0,0.06);
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Animated Dashboard Header --- */
+        .dashboard-header {
+            text-align: center;
+            padding: 140px 20px 60px;
+            background: radial-gradient(circle at top, #f1f3f0 0%, var(--bg-color) 70%);
+            animation: fadeInDown 1.2s var(--transition-smooth);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin: 0 0 15px 0;
+            letter-spacing: -1px;
+        }
+
+        .dashboard-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* --- Premium Dashboard Container --- */
+        .orders-dashboard {
+            position: relative; /* Base for absolute centering */
+            width: 95%;
+            max-width: 1100px;
+            margin: -30px auto 120px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            box-shadow: var(--premium-shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: fadeInUp 1.2s var(--transition-smooth) 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .orders-header {
+            padding: 30px 50px;
+            background: rgba(255, 255, 255, 0.4);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        /* --- Premium Login Section --- */
+        .login-prompt {
+            padding: 100px 50px;
+            text-align: center;
+        }
+        #loading-orders { 
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 100;
+            width: 100%;
+        }
+
+        #loading-orders p {
+            animation: pulse 1.5s infinite ease-in-out;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .login-prompt i {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .login-prompt h3 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .login-form-wrapper input {
+            padding: 18px 25px;
+            border-radius: 16px;
+            border: 1.5px solid #eee;
+            width: 400px;
+            font-size: 1.05rem;
+            background: white;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .login-form-wrapper input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(45, 70, 53, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .login-form-wrapper button {
+            padding: 18px 40px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .login-form-wrapper button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(45, 70, 53, 0.2);
+        }
+
+        /* --- Premium Tabs --- */
+        .tabs {
+            display: flex;
+            background-color: rgba(241, 243, 240, 0.5);
+            padding: 12px;
+            gap: 8px;
+            margin: 20px 40px 0;
+            border-radius: 20px;
+            width: fit-content;
+            align-self: center;
+        }
+
+        .tab-btn {
+            padding: 14px 28px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #777;
+            transition: var(--transition-smooth);
+            border-radius: 14px;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: var(--primary-color);
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* --- Premium Order Cards --- */
+        .orders-list {
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .order-card {
+            border: 1px solid rgba(0,0,0,0.04);
+            border-radius: 24px;
+            padding: 35px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            animation: cardSlideIn 0.8s var(--transition-smooth) both;
+        }
+
+        @keyframes cardSlideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .order-card:hover {
+            transform: scale(1.01) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            border-color: rgba(45, 70, 53, 0.1);
+        }
+
+        .order-info h3 { 
+            margin: 15px 0 10px 0; 
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .order-status {
+            font-weight: 700;
+            color: var(--primary-color);
+            background: #EBF1ED;
+            padding: 8px 18px;
+            border-radius: 12px;
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-cancel {
+            background-color: #FFF5F5;
+            color: #cc0000;
+            padding: 14px 28px;
+            border: 1px solid #FFEBEB;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-cancel:hover { 
+            background-color: #cc0000;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(204, 0, 0, 0.15);
+        }
+        
+        .empty-container {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .shop-now-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .shop-now-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(45, 70, 53, 0.2);
+        }
+
+        @media screen and (max-width: 850px) {
+            .dashboard-header h1 { font-size: 3rem; }
+            .login-form-wrapper input { width: 100%; margin-bottom: 15px; }
+            .order-card { flex-direction: column; align-items: flex-start; padding: 25px; }
+            .order-actions { margin-top: 25px; width: 100%; }
+            .btn-cancel { width: 100%; }
+            .tabs { margin: 20px 20px 0; width: auto; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-wrapper" onclick="window.location.href='index.html'">
+            <div class="logo-circle"><img src="img/qce_logo.png" alt="Logo"></div>
+            <div class="logo">Quezon's Craft Exchange</div>
+        </div>
+        <div class="top-bar-content">
+            <div class="search-input-wrapper">
+                <input type="text" class="search-bar" placeholder="Search Quezon's crafts...">
+                <i class="fas fa-search search-trigger"></i>
+            </div>
+            <div class="user-auth-icon" id="userAuthIcon" title="My Profile"><i class="fas fa-user"></i></div>
+            <div class="my-orders-icon" onclick="window.location.href='product_list.html'" title="My Orders"><i class="fas fa-list-alt"></i></div>
+            <div class="cart-sidebar-icon" title="My Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></div>
+            <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <a href="index.html" class="sidebar-link">Home</a>
+        <a href="view_all_products.html" class="sidebar-link">Products</a>
+        <a href="artisans.html" class="sidebar-link">Artisans</a>
+        <a href="contact.html" class="sidebar-link">Contact</a>
+        <a href="about.html" class="sidebar-link">About Us</a>
+    </div>
+
+    <div class="cart-sidebar">
+        <div class="sidebar-header">Your Cart Items</div>
+        <div class="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="total-price">
+            Total: ₱0.00 <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <header class="dashboard-header">
+        <h1>Order History</h1>
+        <p>Manage and track your handcrafted treasures from Quezon.</p>
+    </header>
+
+    <main class="section-container">
+        <div class="orders-dashboard">
+            <div class="orders-header">
+                <p id="user-greeting" style="display:none; color: var(--co-text-light); font-size: 1.1rem;">
+                    Account: <b id="display-email" style="color: var(--primary-color);"></b> 
+                    <a href="#" id="logout-btn" style="margin-left: 15px; font-size: 0.9rem; color: var(--accent-color); text-decoration: underline;">Switch Account</a>
+                </p>
+            </div>
+            
+            <div id="login-section" class="login-prompt">
+                <i class="fas fa-lock" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 20px; opacity: 0.8;"></i>
+                <h3>Sign in to view your profile</h3>
+                <p>Please log into your account to view your order history and manage your addresses.</p>
+                <div style="margin-top:30px;">
+                    <a href="auth.html" style="padding: 14px 30px; background: var(--primary-color); color: white; text-decoration: none; border-radius: 12px; font-weight: 600; transition: 0.3s; display: inline-block;">Go to Login</a>
+                </div>
+            </div>
+
+            <div id="dashboard-section" style="display:none; flex: 1; flex-direction: column;">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="All">All Orders</button>
+                    <button class="tab-btn" data-tab="To Pay">To Pay</button>
+                    <button class="tab-btn" data-tab="To Ship">To Ship</button>
+                    <button class="tab-btn" data-tab="To Receive">To Receive</button>
+                    <button class="tab-btn" data-tab="To Review">Completed</button>
+                    <button class="tab-btn" data-tab="My Addresses">My Addresses</button>
+                </div>
+                
+                <div id="loading-orders">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--primary-color);"></i>
+                    <p style="margin-top: 15px; font-weight: 500;">Retrieving your orders...</p>
+                </div>
+
+                <div class="orders-list" id="orders-list-container">
+                    <!-- Orders injected here -->
+                </div>
+                
+                <!-- My Addresses Section -->
+                <div id="address-book-container" style="display:none; padding: 20px 0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                        <h3 style="margin:0; font-size: 1.4rem; color: var(--primary-color);">Delivery Addresses</h3>
+                        <button type="button" id="dashboardAddNewAddressBtn" style="padding: 10px 20px; background: var(--primary-color); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;"><i class="fas fa-plus"></i> Add New Address</button>
+                    </div>
+                    <div id="dashboardAddressList" style="display:flex; flex-direction:column; gap: 15px;">
+                        <!-- Addresses injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Address Modal (Shared with Checkout logic) -->
+    <div id="addressEditorModal" class="address-modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:10000; justify-content:center; align-items:center;">
+        <div class="address-modal-content" style="background:white; border-radius:16px; padding:30px; width:90%; max-width:500px; box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 id="editorModalTitle" style="margin:0; font-size:1.4rem; color:var(--primary-color);">Add New Address</h3>
+                <button type="button" id="closeEditorModalBtn" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:#999;">&times;</button>
+            </div>
+            <form id="addressEditorForm">
+                <input type="hidden" id="editAddressId">
+                <div style="display:flex; gap:15px; margin-bottom:15px;">
+                    <div style="flex:1;"><label style="display:block; margin-bottom:5px; font-weight:500; font-size:0.9rem;">First Name</label><input type="text" id="editFirstname" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;"></div>
+                    <div style="flex:1;"><label style="display:block; margin-bottom:5px; font-weight:500; font-size:0.9rem;">Last Name</label><input type="text" id="editLastname" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;"></div>
+                </div>
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:5px; font-weight:500; font-size:0.9rem;">Phone Number</label>
+                    <input type="text" id="editPhone" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+                </div>
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:5px; font-weight:500; font-size:0.9rem;">Full Address</label>
+                    <input type="text" id="editAddress" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+                </div>
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:5px; font-weight:500; font-size:0.9rem;">City</label>
+                    <input type="text" id="editCity" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+                </div>
+                <div style="margin-bottom:25px; display:flex; align-items:center; gap:10px;">
+                    <input type="checkbox" id="editIsDefault" style="width:18px; height:18px; cursor:pointer;">
+                    <label for="editIsDefault" style="margin:0; font-weight:500; cursor:pointer;">Set as Default Address</label>
+                </div>
+                <div style="display:flex; gap:15px;">
+                    <button type="button" id="cancelEditorBtn" style="flex:1; padding:12px; background:#f5f5f5; border:none; border-radius:8px; font-weight:600; cursor:pointer; color:#555;">Cancel</button>
+                    <button type="submit" style="flex:1; padding:12px; background:var(--primary-color); border:none; border-radius:8px; font-weight:600; cursor:pointer; color:white;">Save Address</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+        <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quezon's Craft Exchange</h3>
+                <p>Preserving the heritage of Quezon through exceptional handicrafts and cultural artistry.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Quezon Province, Philippines</p>
+                <p><i class="fas fa-envelope"></i> info@quezoncrafts.com</p>
+                <p><i class="fas fa-phone"></i> +63 123 456 7890</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Quezon's Craft Exchange. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const ORDER_API_URL = 'https://script.google.com/macros/s/AKfycbykfwUHXLTrovcr2pxvmv_PX1wUbPwy25hhsqutUiC3s07YPJiypm95Sa-2sG7G85Z1/exec'; // Updated with your new backend URL
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginSection = document.getElementById('login-section');
+            const dashboardSection = document.getElementById('dashboard-section');
+            const userGreeting = document.getElementById('user-greeting');
+            const displayEmail = document.getElementById('display-email');
+            const logoutBtn = document.getElementById('logout-btn');
+            
+            const ordersListContainer = document.getElementById('orders-list-container');
+            const loadingOrders = document.getElementById('loading-orders');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            let allOrders = [];
+            let currentTab = 'All';
+
+            // Check if user is already "logged in" via global auth
+            const userDataStr = localStorage.getItem('user');
+            if (userDataStr) {
+                const user = JSON.parse(userDataStr);
+                localStorage.setItem('user_email', user.email);
+                showDashboard(user.email);
+            } else {
+                loginSection.style.display = 'block';
+                dashboardSection.style.display = 'none';
+                userGreeting.style.display = 'none';
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('user');
+                    localStorage.removeItem('user_email');
+                    window.location.href = 'auth.html';
+                });
+            }
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentTab = btn.getAttribute('data-tab');
+                    
+                    if (currentTab === 'My Addresses') {
+                        document.getElementById('orders-list-container').style.display = 'none';
+                        document.getElementById('loading-orders').style.display = 'none';
+                        document.getElementById('address-book-container').style.display = 'block';
+                        renderDashboardAddresses();
+                    } else {
+                        document.getElementById('orders-list-container').style.display = '';
+                        document.getElementById('address-book-container').style.display = 'none';
+                        renderOrders();
+                    }
+                });
+            });
+
+            // --- Address Management Logic ---
+            function getAddressesKey() {
+                let userEmail = localStorage.getItem('user_email');
+                const userDataStr = localStorage.getItem('user');
+                if (userDataStr) {
+                    userEmail = JSON.parse(userDataStr).email;
+                }
+                return `user_addresses_${userEmail || 'guest'}`;
+            }
+
+            function getAddresses() {
+                const key = getAddressesKey();
+                let addrs = JSON.parse(localStorage.getItem(key) || '[]');
+                
+                // Migrate old un-scoped addresses if present and new array is empty
+                if (addrs.length === 0) {
+                    const oldAddresses = JSON.parse(localStorage.getItem('user_addresses') || '[]');
+                    if (oldAddresses.length > 0) {
+                        addrs = oldAddresses;
+                        localStorage.setItem(key, JSON.stringify(addrs));
+                        localStorage.removeItem('user_addresses');
+                    }
+                }
+                return addrs;
+            }
+
+            function renderDashboardAddresses() {
+                const container = document.getElementById('dashboardAddressList');
+                let addrs = getAddresses();
+                container.innerHTML = '';
+                
+                if (addrs.length === 0) {
+                    container.innerHTML = '<p style="color:#666; text-align:center; padding: 20px;">You have no saved addresses yet.</p>';
+                    return;
+                }
+
+                addrs.forEach(addr => {
+                    const card = document.createElement('div');
+                    card.style.border = '1px solid #ddd';
+                    card.style.borderRadius = '12px';
+                    card.style.padding = '20px';
+                    card.style.position = 'relative';
+
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div>
+                                <p style="margin:0 0 8px 0; font-weight:700; font-size:1.1rem;">${addr.firstname} ${addr.lastname} <span style="font-weight:normal; color:#666; font-size:1rem; margin-left:10px;">${addr.phone}</span></p>
+                                <p style="margin:0; color:#555;">${addr.address}</p>
+                                <p style="margin:5px 0 0 0; color:#555;">${addr.city}</p>
+                                ${addr.isDefault ? '<span style="background:var(--primary-color); color:white; padding:4px 12px; border-radius:12px; font-size:0.8rem; font-weight:600; display:inline-block; margin-top:10px;">Default</span>' : ''}
+                            </div>
+                            <div style="display:flex; gap:15px;">
+                                <button type="button" class="edit-addr-btn" data-id="${addr.id}" style="background:none; border:none; color:var(--accent-color); font-weight:600; cursor:pointer;">Edit</button>
+                                <button type="button" class="del-addr-btn" data-id="${addr.id}" style="background:none; border:none; color:#d9534f; font-weight:600; cursor:pointer;">Delete</button>
+                            </div>
+                        </div>
+                    `;
+
+                    card.querySelector('.edit-addr-btn').addEventListener('click', () => openAddressEditor(addr.id));
+                    card.querySelector('.del-addr-btn').addEventListener('click', () => deleteAddress(addr.id));
+
+                    container.appendChild(card);
+                });
+            }
+
+            function deleteAddress(id) {
+                if(!confirm("Are you sure you want to delete this address?")) return;
+                let addrs = getAddresses();
+                addrs = addrs.filter(a => a.id !== id);
+                localStorage.setItem(getAddressesKey(), JSON.stringify(addrs));
+                renderDashboardAddresses();
+            }
+
+            function openAddressEditor(id = null) {
+                const modal = document.getElementById('addressEditorModal');
+                const form = document.getElementById('addressEditorForm');
+                const title = document.getElementById('editorModalTitle');
+                let addrs = getAddresses();
+
+                form.reset();
+                if (id) {
+                    title.textContent = 'Edit Address';
+                    const addr = addrs.find(a => a.id === id);
+                    document.getElementById('editAddressId').value = addr.id;
+                    document.getElementById('editFirstname').value = addr.firstname;
+                    document.getElementById('editLastname').value = addr.lastname;
+                    document.getElementById('editPhone').value = addr.phone;
+                    document.getElementById('editAddress').value = addr.address;
+                    document.getElementById('editCity').value = addr.city;
+                    document.getElementById('editIsDefault').checked = addr.isDefault;
+                } else {
+                    title.textContent = 'Add New Address';
+                    document.getElementById('editAddressId').value = '';
+                    if (addrs.length === 0) {
+                        document.getElementById('editIsDefault').checked = true;
+                        document.getElementById('editIsDefault').disabled = true;
+                    } else {
+                        document.getElementById('editIsDefault').disabled = false;
+                    }
+                }
+                modal.style.display = 'flex';
+            }
+
+            document.getElementById('dashboardAddNewAddressBtn').addEventListener('click', () => openAddressEditor());
+            
+            document.getElementById('closeEditorModalBtn').addEventListener('click', () => {
+                document.getElementById('addressEditorModal').style.display = 'none';
+            });
+            document.getElementById('cancelEditorBtn').addEventListener('click', () => {
+                document.getElementById('addressEditorModal').style.display = 'none';
+            });
+
+            document.getElementById('addressEditorForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                let addrs = getAddresses();
+                const id = document.getElementById('editAddressId').value;
+                const isDefault = document.getElementById('editIsDefault').checked;
+
+                if (isDefault) {
+                    addrs.forEach(a => a.isDefault = false);
+                }
+
+                const newAddr = {
+                    id: id || Date.now().toString(),
+                    firstname: document.getElementById('editFirstname').value,
+                    lastname: document.getElementById('editLastname').value,
+                    phone: document.getElementById('editPhone').value,
+                    address: document.getElementById('editAddress').value,
+                    city: document.getElementById('editCity').value,
+                    isDefault: isDefault || (addrs.length === 0)
+                };
+
+                if (id) {
+                    const idx = addrs.findIndex(a => a.id === id);
+                    addrs[idx] = newAddr;
+                } else {
+                    addrs.push(newAddr);
+                }
+
+                localStorage.setItem(getAddressesKey(), JSON.stringify(addrs));
+                document.getElementById('addressEditorModal').style.display = 'none';
+                renderDashboardAddresses();
+            });
+            // --- End Address Management Logic ---
+
+            function showDashboard(email) {
+                loginSection.style.display = 'none';
+                dashboardSection.style.display = 'flex';
+                userGreeting.style.display = 'block';
+                displayEmail.textContent = email;
+                
+                fetchOrders(email);
+            }
+
+            function fetchOrders(email) {
+                ordersListContainer.innerHTML = '';
+                loadingOrders.style.display = 'block';
+                
+                // If API URL is not set, load the local test array instead so UI doesn't break
+                if (ORDER_API_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                    // Check local legacy storage, map it to pretend format
+                    const localOrders = JSON.parse(localStorage.getItem('orders') || '[]');
+                    const fakeApiOrders = localOrders.map((o, i) => ({
+                        orderId: "TEST-ORD-" + i,
+                        timestamp: new Date().toISOString(),
+                        product_name: o.product_name,
+                        quantity: o.quantity,
+                        total_price: o.total_price,
+                        status: "To Pay"
+                    }));
+                    setTimeout(() => {
+                        allOrders = fakeApiOrders;
+                        loadingOrders.style.display = 'none';
+                        renderOrders();
+                    }, 500);
+                    return;
+                }
+
+                // Call Google Script
+                const targetUrl = ORDER_API_URL + "?email=" + encodeURIComponent(email) + "&t=" + new Date().getTime();
+                
+                fetch(targetUrl)
+                    .then(res => res.json())
+                    .then(data => {
+                        loadingOrders.style.display = 'none';
+                        if(data.error) {
+                            ordersListContainer.innerHTML = `<p style="color:red; text-align:center;">Error: ${data.error}</p>`;
+                        } else {
+                            allOrders = data.reverse(); // Newest first
+                            renderOrders();
+                        }
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        loadingOrders.style.display = 'none';
+                        ordersListContainer.innerHTML = `<p style="color:red; text-align:center;">Failed to load orders. Check console.</p>`;
+                    });
+            }
+
+            function renderOrders() {
+                ordersListContainer.innerHTML = '';
+                
+                const filteredOrders = allOrders.filter(order => {
+                    if (currentTab === 'All') return true;
+                    if (currentTab === 'To Pay' && (!order.status || order.status === 'To Pay')) return true;
+                    return order.status === currentTab;
+                });
+
+                if (filteredOrders.length === 0) {
+                    ordersListContainer.innerHTML = `
+                        <div class="empty-container">
+                            <i class="fas fa-box-open" style="font-size: 3rem; color:#ccc; margin-bottom:15px;"></i>
+                            <p>No orders found for this category.</p>
+                            <a href="view_all_products.html" class="shop-now-btn" style="display:inline-block; margin-top:20px;">Shop Now</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                filteredOrders.forEach(order => {
+                    const card = document.createElement('div');
+                    card.className = 'order-card';
+                    
+                    card.innerHTML = `
+                        <div class="order-info">
+                            <span class="order-status">${order.status || 'To Pay'}</span>
+                            <p><strong>Order ID:</strong> ${order.orderId || 'Pending'}</p>
+                            <h3>${order.product_name || 'Item'} (x${order.quantity || 1})</h3>
+                            <p><strong>Total:</strong> ₱${order.total_price || '0.00'}</p>
+                            <p style="font-size:12px; color:#aaa;">Ordered: ${order.timestamp ? new Date(order.timestamp).toLocaleString() : 'Recently'}</p>
+                        </div>
+                        <div class="order-actions">
+                            ${(order.status === 'To Pay' || !order.status) ? `<button class="btn-cancel" data-id="${order.orderId}">Cancel Order</button>` : `<button disabled style="background:#ccc; cursor:not-allowed;">Processed</button>`}
+                        </div>
+                    `;
+                    
+                    ordersListContainer.appendChild(card);
+                });
+
+                // Attach delete Listeners
+                document.querySelectorAll('.btn-cancel').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        if(confirm('Are you sure you want to cancel and remove this order?')) {
+                            const orderId = this.getAttribute('data-id');
+                            deleteOrder(orderId, this.closest('.order-card'));
+                        }
+                    });
+                });
+            }
+
+            function deleteOrder(orderId, cardElement) {
+                cardElement.style.opacity = '0.5';
+                const btn = cardElement.querySelector('.btn-cancel');
+                if(btn) btn.textContent = "Canceling...";
+
+                if (ORDER_API_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                    // Test Logic fallback
+                    setTimeout(() => {
+                        allOrders = allOrders.filter(o => o.orderId !== orderId);
+                        renderOrders();
+                        alert("API not set. Deleted from offline test layout view.");
+                    }, 500);
+                    return;
+                }
+                
+                const payload = { action: 'delete', orderId: orderId };
+                
+                fetch(ORDER_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        allOrders = allOrders.filter(o => o.orderId !== orderId);
+                        renderOrders();
+                    } else {
+                        alert("Failed to delete server-side: " + data.error);
+                        cardElement.style.opacity = '1';
+                        if(btn) btn.textContent = "Cancel Order";
+                    }
+                })
+                .catch(err => {
+                    alert("Error communicating with server.");
+                    console.error(err);
+                    cardElement.style.opacity = '1';
+                    if(btn) btn.textContent = "Cancel Order";
+                });
+            }
+        });
+    </script>
+
+    <script>
+        // Banner animation script removed as banner was deleted
+    </script>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

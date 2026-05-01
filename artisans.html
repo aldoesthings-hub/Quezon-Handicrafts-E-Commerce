@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="artisans.css">
+    <title>Meet Our Artisans - Quezon Handicrafts</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="top-bar">
+        <div class="logo-wrapper" onclick="window.location.href='index.html'">
+            <div class="logo-circle"><img src="img/qce_logo.png" alt="Logo"></div>
+            <div class="logo">Quezon's Craft Exchange</div>
+        </div>
+
+        <div class="top-bar-content">
+            <div class="search-input-wrapper">
+                <input type="text" class="search-bar" placeholder="Search Quezon's crafts...">
+                <i class="fas fa-search search-trigger"></i>
+            </div>
+            <div class="user-auth-icon" id="userAuthIcon" title="My Profile"><i class="fas fa-user"></i></div>
+            <div class="my-orders-icon" onclick="window.location.href='product_list.html'" title="My Orders"><i
+                    class="fas fa-list-alt"></i></div>
+            <div class="cart-sidebar-icon" title="My Cart"><i class="fas fa-shopping-cart"></i><span
+                    class="cart-count">0</span></div>
+            <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <a href="index.html" class="sidebar-link">Home</a>
+        <a href="view_all_products.html" class="sidebar-link">Products</a>
+        <a href="artisans.html" class="sidebar-link active">Artisans</a>
+        <a href="contact.html" class="sidebar-link">Contact</a>
+        <a href="about.html" class="sidebar-link">About Us</a>
+    </div>
+
+    <div class="cart-sidebar">
+        <div class="sidebar-header">
+            Your Cart Items
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="total-price">
+            Total: ₱0.00 <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <div class="page-banner premium-banner">
+        <img src="img/premium-banner.png" alt="Artisans Banner" class="banner-image">
+        <div class="page-overlay">
+            <div class="banner-content">
+                <span class="banner-subtitle">The Hands Behind the Craft</span>
+                <h1>Meet Our Artisans</h1>
+                <div class="banner-divider"></div>
+                <p>Every piece at Quezon's Craft Exchange tells a story of heritage, passion, and decades of mastery.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <main class="section-container">
+        <div class="section-header">
+            <h2>Our Heritage</h2>
+            <h3>Master Craftsmen of Quezon</h3>
+        </div>
+
+        <div class="artisan-grid">
+            <!-- Artisan 1 -->
+            <div class="artisan-card">
+                <div class="artisan-image-wrapper">
+                    <img src="img/nanay_rosa.png" alt="Nanay Rosa" class="artisan-image">
+                    <div class="artisan-specialty">Master Weaver</div>
+                </div>
+                <div class="artisan-info">
+                    <h3 class="artisan-name">Nanay Rosa</h3>
+                    <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> Tiaong, Quezon</p>
+                    <div class="artisan-story">
+                        <p>Nanay Rosa has been weaving buri and pandan leaves for over 40 years. Inheriting the skill
+                            from her mother, she specializes in intricate patterns that represent the agricultural
+                            landscape of Tiaong. Her baskets are known for their durability and "buhay" (life) in
+                            every weave.</p>
+                    </div>
+                    <div class="artisan-crafts">
+                        <h4>Featured Crafts:</h4>
+                        <div class="craft-tags">
+                            <span>Buri Baskets</span>
+                            <span>Pandan Bags</span>
+                            <span>Native Trays</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artisan 2 -->
+            <div class="artisan-card">
+                <div class="artisan-image-wrapper">
+                    <img src="img/mang_carding.png" alt="Mang Carding" class="artisan-image">
+                    <div class="artisan-specialty">Wood & Bamboo Smith</div>
+                </div>
+                <div class="artisan-info">
+                    <h3 class="artisan-name">Mang Carding</h3>
+                    <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> Lucban, Quezon</p>
+                    <div class="artisan-story">
+                        <p>In the cool highlands of Lucban, Mang Carding transforms raw bamboo and rattan into
+                            functional art. His furniture pieces blend traditional assembly techniques with a modern
+                            aesthetic, ensuring each chair and table lasts for generations.</p>
+                    </div>
+                    <div class="artisan-crafts">
+                        <h4>Featured Crafts:</h4>
+                        <div class="craft-tags">
+                            <span>Bamboo Tables</span>
+                            <span>Rattan Chairs</span>
+                            <span>Garden Sets</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artisan 3 -->
+            <div class="artisan-card">
+                <div class="artisan-image-wrapper">
+                    <img src="img/aling_maria.png" alt="Aling Maria" class="artisan-image">
+                    <div class="artisan-specialty">Abanico Artist</div>
+                </div>
+                <div class="artisan-info">
+                    <h3 class="artisan-name">Aling Maria</h3>
+                    <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> Tayabas, Quezon</p>
+                    <div class="artisan-story">
+                        <p>Aling Maria is the heart of Tayabas' fan-making tradition. She is one of the few remaining
+                            artists who hand-paints vibrant floral designs on native abanico fans, turning a simple
+                            cooling tool into a symbol of Quezon's colorful festivities.</p>
+                    </div>
+                    <div class="artisan-crafts">
+                        <h4>Featured Crafts:</h4>
+                        <div class="craft-tags">
+                            <span>Painted Abanicos</span>
+                            <span>Traditional Fans</span>
+                            <span>Souvenir Crafts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Inspired by their stories?</h2>
+            <p>Explore the collection of authentic handicrafts created by our talented artisans.</p>
+            <a href="view_all_products.html" class="view-all-products-btn">Shop the Collection</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quezon's Craft Exchange</h3>
+                <p>Preserving the heritage of Quezon through exceptional handicrafts and cultural artistry.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact</a>
+                <a href="about.html">About Us</a>
+                <a href="artisans.html">Artisans</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Quezon Province, Philippines</p>
+                <p><i class="fas fa-envelope"></i> info@quezoncrafts.com</p>
+                <p><i class="fas fa-phone"></i> +63 123 456 7890</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Quezon's Craft Exchange. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animate artisan cards on scroll
+            const artisanCards = document.querySelectorAll('.artisan-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            artisanCards.forEach(card => observer.observe(card));
+        });
+    </script>
+</body>
+
+</html>
